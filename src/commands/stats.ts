@@ -38,7 +38,7 @@ const StatsCommand: Command = {
       if (stats.topUsers.length > 0) {
         const topUsersText = stats.topUsers
           .slice(0, 5)
-          .map((user, i) => `${i + 1}. <@${user.user_id}> - ${user.messages_count} msgs`)
+          .map((user: { user_id: string; messages_count: number }, i: number) => `${i + 1}. <@${user.user_id}> - ${user.messages_count} msgs`)
           .join('\n');
         embed.addFields({ name: '🏆 Top Active Users', value: topUsersText });
       }

@@ -12,7 +12,10 @@ export default {
     await analyticsService.trackMemberJoin(member.guild.id);
 
     // Send welcome message if configured
-    const settings = await analyticsService['db'].get(
+    interface WelcomeSettings {
+      welcome_message: string;
+    }
+    const settings = await analyticsService['db'].get<WelcomeSettings>(
       'SELECT welcome_message FROM server_settings WHERE guild_id = ?',
       [member.guild.id]
     );

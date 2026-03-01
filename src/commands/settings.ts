@@ -44,7 +44,13 @@ const SettingsCommand: Command = {
     const guildId = interaction.guildId!;
 
     if (subcommand === 'view') {
-      const settings = await db.get(
+      interface ServerSettings {
+        moderation_enabled: number;
+        moderation_threshold: number;
+        auto_delete_spam: number;
+        log_channel_id: string | null;
+      }
+      const settings = await db.get<ServerSettings>(
         'SELECT * FROM server_settings WHERE guild_id = ?',
         [guildId]
       );

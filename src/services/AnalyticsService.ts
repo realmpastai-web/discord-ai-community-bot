@@ -102,9 +102,13 @@ export class AnalyticsService {
       [guildId]
     );
 
-    const dailyStats = await this.db.all<
-      Array<{ date: string; new_members: number; left_members: number; messages_sent: number }>
-    >(
+    interface DailyStats {
+      date: string;
+      new_members: number;
+      left_members: number;
+      messages_sent: number;
+    }
+    const dailyStats = await this.db.all<DailyStats>(
       `SELECT date, new_members, left_members, messages_sent
        FROM analytics 
        WHERE guild_id = ? AND date >= date('now', '-${days} days')
@@ -123,8 +127,8 @@ export class AnalyticsService {
       [guildId]
     );
 
-    const totalJoins = dailyStats.reduce((sum, day) => sum + day.new_members, 0);
-    const totalLeaves = dailyStats.reduce((sum, day) => sum + day.left_members, 0);
+    const totalJoins = dailyStats.reduce((sum: number, day: DailyStats) => sum + day.new_members, 0);
+    const totalLeaves = dailyStats.reduce((sum: number, day: DailyStats) => sum + day.left_members, 0);
     const netGrowth = totalJoins - totalLeaves;
 
     return {
